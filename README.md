@@ -1,84 +1,63 @@
-<p align="center">
-  <img src="assets/editorial-header.svg" alt="Haider Imran — aspiring AI engineer and Data Science undergraduate" width="100%">
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+  <img src="assets/header-light.svg" width="100%" alt="Haider Imran, Junior Data Scientist and Engineer. Heatmap of monthly average PM2.5 in Islamabad from 2019 to 2026, worst in winter.">
+</picture>
 
-<p align="center">
-  <strong>AI engineering · Model interpretability · Software products · Data analytics</strong>
-</p>
+I'm a BS Data Science student at Air University, Islamabad. I collect messy data, clean it, analyse it and forecast from it. I also build the software that puts the results in front of people. The heatmap above comes from [one of my pipelines](https://github.com/haiderimran019/islamabad-pm25-analysis).
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/haider-imran-558010423/">LinkedIn</a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/haiderimran019?tab=repositories">Repositories</a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/haiderimran019/Gpt2-ioi-Mechinterp/blob/main/output/pdf/gpt2_ioi_research_paper.pdf">Research paper</a>
-</p>
+**I'm looking for data science, data analyst and data engineering internships and junior roles**, remote or in Islamabad.
 
----
+[Portfolio and CV](https://haiderimran-portfolio.vercel.app) · [LinkedIn](https://www.linkedin.com/in/haider-imran-558010423/)
 
-## 01 / About
+## Data projects
 
-I'm an **aspiring AI engineer** and **BS Data Science student at Air University**, interested in what makes AI systems work and how to turn technical ideas into useful, reliable software.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/results-dark.svg">
+  <img src="assets/results-light.svg" width="100%" alt="Cash on delivery orders are returned 25.8% of the time against 10.1% for prepaid. The selected sales forecast has 18.8% error against 23.6% for seasonal naive and 35.2% for a linear trend.">
+</picture>
 
-I've completed a **Front-End AI Engineering internship at FlyRank AI**. I build applications with AI-assisted development workflows, use Git/GitHub to manage code, and am strengthening my foundations in programming, debugging, model evaluation, and software architecture.
+### [Why cash-on-delivery orders fail in Pakistan](https://github.com/haiderimran019/cod-failures-pakistan)
+I cleaned 584,524 rows into 408,782 orders with SQL and estimated what returns cost. The "cancelled" status turned out to mean different things for prepaid and COD orders, so I measured returns after dispatch instead. A customer whose first COD order came back returned the second 43.5% of the time, against 21.3% when the first was delivered.<br>
+`SQL` `SQLite` `Excel` `Python`
 
-<p align="center">
-  <img src="assets/engineering-focus.svg" alt="Engineering focus: model interpretability, useful software systems, and data-driven decisions" width="100%">
-</p>
+### [Islamabad air quality pipeline and forecast](https://github.com/haiderimran019/islamabad-pm25-analysis)
+A pipeline that downloads, cleans and merges 49,856 hourly readings from the OpenAQ API. 97% of days were above the WHO daily guideline. My next-day forecast beats "tomorrow will be like today" by only about 6%. The [report](https://github.com/haiderimran019/islamabad-pm25-analysis/blob/HEAD/reports/Islamabad_PM25_Report.pdf) covers what it misses.<br>
+`Python` `pandas` `scikit-learn` `Matplotlib`
 
-## 02 / Selected engineering work
+### [Sales dashboard that reports its own forecast error](https://github.com/haiderimran019/Sales-Data-Dashboard)
+I compared 75 forecast models and scored the winner on a year it had never seen. The revenue forecast is usable. The profit forecast isn't, and the [live dashboard](https://haiderimran019.github.io/Sales-Data-Dashboard/) says so in red.<br>
+`Python` `pandas` `TypeScript` `React`
 
-*Research, products, and hackathon collaborations — each linked to its source repository.*
+### [Computational study of the Qur'an's language](https://github.com/haiderimran019/quran-computational-research)
+A tested, reproducible dataset of 77,881 words. I wrote my predictions down before running the final tests: three were confirmed and one was reversed.<br>
+`Python` `pandas` `statsmodels`
 
-| Project | Engineering focus |
-| :--- | :--- |
-| **[GPT-2 IOI · Mechanistic Interpretability](https://github.com/haiderimran019/Gpt2-ioi-Mechinterp)**<br><sub>Python · PyTorch · TransformerLens</sub> | Replication and audit of GPT-2 Small's indirect-object identification behavior, using activation patching, ablation, and prompt-robustness checks. **[Paper](https://github.com/haiderimran019/Gpt2-ioi-Mechinterp/blob/main/output/pdf/gpt2_ioi_research_paper.pdf)** |
-| **[ER Command · AICON '26, NUST](https://github.com/hafeee44-lab/aicon26-er-dashboard)**<br><sub>Next.js · React · Tailwind CSS</sub> | **Team project — frontend contributor.** Created initial dashboard screens and state management; contributed patient overview and care-team interface designs. The project supports AI-assisted intake, rule-based triage, and care-task escalation. **[Demo](https://aicon26-er-dashboard-taupe.vercel.app/)** |
-| **[CityLab · Tech Fusion '26, Bahria University](https://github.com/haiderimran019/citylab-lab-explainer)**<br><sub>Python · FastAPI · React · TypeScript · Gemini</sub> | **Solo hackathon project; placed 3rd of 30.** Lab report explainer where tested Python rules mark each result Normal, Low, High or Urgent, and the AI only writes the plain-language explanation in English or Urdu. **[App](https://citylab-lab-explainer.vercel.app/)** |
-| **[Hisaab · Private Bookkeeping](https://github.com/haiderimran019/Hisaab)**<br><sub>TypeScript · Supabase · On-device AI</sub> | Privacy-focused bookkeeping for Pakistani freelancers with encrypted records, multilingual guided workflows, and optional local AI. Hosted features remain in a limited pilot. **[App](https://haiderimran019.github.io/Hisaab/)** |
-| **[Sales Data Analytics · Autoboard](https://github.com/haiderimran019/Sales-Data-Dashboard)**<br><sub>React · TypeScript · Forecasting</sub> | Analytics dashboard with out-of-sample model evaluation and transparent forecast error reporting. Documented revenue holdout result: **18.8% MAPE** on the project's dataset. **[Dashboard](https://haiderimran019.github.io/Sales-Data-Dashboard/)** |
-| **[Ijtemai Kaavish · NaSCon '26](https://github.com/hafeee44-lab/Nascon-ijtemai-kaavish)**<br><sub>React Native · TypeScript · NestJS · PostgreSQL · Redis</sub> | **Team hackathon project; frontend contributor.** I implemented role-aware mobile navigation and responsive matchday themes, and improved accessibility, live-score feedback, and automation-ready test IDs. |
-| **[Riyad as-Salihin · Reading Platform](https://github.com/haiderimran019/Riyadh-as-Saliheen)**<br><sub>React · TypeScript · Node.js</sub> | Ad-free Quran and hadith reading platform featuring translations, reading progress, bookmarks, and prayer times. **[App](https://riyad-as-salihin.vercel.app/)** |
-| **[Solvane · AI Project Continuity](https://github.com/haiderimran019/Solvane)**<br><sub>TypeScript · React · Local-first</sub> | Reviewable project memory and portable handoffs for carrying goals, decisions, and next steps between AI conversations. **[App](https://haiderimran019.github.io/Solvane/)** |
-| **[Still Board · Focused Planning](https://github.com/haiderimran019/still-board)**<br><sub>Expo · TypeScript · Web</sub> | Minimal note and task board with browser and mobile experiences, developed with documented Agile planning and testing. **[Web app](https://haiderimran019.github.io/still-board/app/)** |
+### [Inside GPT-2: how it picks the right name](https://github.com/haiderimran019/Gpt2-ioi-Mechinterp)
+A replication study that switches off parts of GPT-2 Small to see which ones it relies on. Patching a single attention head removed 37.9% of the effect. [Read the paper](https://github.com/haiderimran019/Gpt2-ioi-Mechinterp/blob/main/output/pdf/gpt2_ioi_research_paper.pdf).<br>
+`Python` `PyTorch` `TransformerLens`
 
----
+## Engineering projects
 
-## 03 / Experience & education
+| Project | What it does | Built with |
+| :--- | :--- | :--- |
+| **[CityLab lab report explainer](https://github.com/haiderimran019/citylab-lab-explainer)** | Python rules classify every lab result, and AI only writes the explanation. 256 automated tests. Built solo, 3rd of 30 at Tech Fusion '26. [Live app](https://citylab-lab-explainer.vercel.app/) | Python, FastAPI, React |
+| **[Documenso MCP server](https://github.com/haiderimran019/documenso-mcp)** | Lets AI assistants prepare, send and download e-signature documents. Unofficial, [published on npm](https://www.npmjs.com/package/@haiderimran019/documenso-mcp). | TypeScript, Node.js |
+| **[Hisaab](https://github.com/haiderimran019/Hisaab)** | Private bookkeeping for Pakistani freelancers, with encrypted records. Limited pilot. [Live app](https://haiderimran019.github.io/Hisaab/) | TypeScript, Supabase |
+| **[ER Command](https://github.com/hafeee44-lab/aicon26-er-dashboard)** | Emergency-room dashboard, a team project at AICON '26. I worked on the frontend. [Demo](https://aicon26-er-dashboard-taupe.vercel.app/) | Next.js, React |
+
+## Skills
 
 | | |
 | :--- | :--- |
-| **FlyRank AI** | Front-End AI Engineering Intern · **Completed** |
-| **Air University** | BS Data Science · **In progress** |
+| **Data engineering** | API ingestion, ETL, cleaning, deduplication, validation, reproducible builds |
+| **Analysis** | Python, pandas, NumPy, SQL, Excel, hypothesis testing, time series |
+| **Machine learning** | scikit-learn, regression, forecasting, backtesting, PyTorch |
+| **Visualisation and apps** | Matplotlib, React dashboards, FastAPI |
+| **Also** | TypeScript, C++, Git, GitHub Actions |
 
-## 04 / GitHub contributions
+## Experience
 
-Submitted open-source pull requests; these are currently open and not yet merged.
-
-- **[Clicky PR #152](https://github.com/farzaa/clicky/pull/152):** Added bearer-token protection and fail-closed configuration for the Worker proxy, safer error handling, secure local token storage, regression tests, and CI.
-- **[LiteLLM PR #49615](https://github.com/BerriAI/litellm/pull/49615):** Added a Personal Models multi-select filter to the internal users table, with matching across results, totals, pagination, and sorting, plus backend and dashboard tests.
-- **[Supabase PR #52651](https://github.com/supabase/supabase/pull/52651):** Hardened the Studio Assistant’s generated RLS helper with a private schema, fixed `search_path`, schema-qualified objects, and least-privilege grants.
-- **[Supabase PR #52653](https://github.com/supabase/supabase/pull/52653):** Fixed Studio’s Realtime publication controls so all-table publications remain enabled, including when working outside the `public` schema.
-
-## 05 / Hackathons
-
-- **Bahria University — Tech Fusion '26:** Built the CityLab lab report explainer solo for the AI Hackathon; placed **3rd of 30**.
-- **NUST — AICON '26:** Built the ER Command dashboard as part of a team.
-- **NaSCon '26:** Contributed mobile frontend work to Ijtemai Kaavish; the team placed **10th of 70 teams**.
-
-## 06 / AI Training & Certifications
-
-- **OpenAI Academy — Scope AI Solutions** · **Claude — Claude 101 and Claude Code in Action**
-
-## 07 / Tools & direction
-
-| Area | Focus |
-| :--- | :--- |
-| **Programming foundation** | C++ · Software fundamentals · Debugging |
-| **Project technologies** | Python · PyTorch · React · TypeScript · SQL-backed systems |
-| **Development workflow** | Claude Code · Codex · Git/GitHub · Testing and documentation |
-| **Exploring** | Machine learning · Interpretability · AI engineering · Applied data science |
-
----
-
-<sub>Interested in thoughtful engineering, verifiable results, and software that solves real problems. · [Connect on LinkedIn](https://www.linkedin.com/in/haider-imran-558010423/)</sub>
+- **Front-End AI Engineering Intern, FlyRank AI**, 2026. Remote, completed.
+- **BS Data Science, Air University**, in progress.
+- **Hackathons:** 3rd of 30 at Tech Fusion '26 (solo), 10th of 70 teams at NaSCon '26 (mobile frontend), and AICON '26 at NUST.
+- **Open source:** pull requests awaiting review at [Supabase](https://github.com/supabase/supabase/pulls?q=is%3Apr+author%3Ahaiderimran019), [LiteLLM](https://github.com/BerriAI/litellm/pull/49615) and [Clicky](https://github.com/farzaa/clicky/pull/152).
