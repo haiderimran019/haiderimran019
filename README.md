@@ -3,7 +3,7 @@
   <img src="assets/header-light.svg" width="100%" alt="Haider Imran, Junior Data Scientist and Engineer. Heatmap of monthly average PM2.5 in Islamabad from 2019 to 2026, worst in winter.">
 </picture>
 
-I'm a BS Data Science student at Air University, Islamabad. I collect messy data, clean it, analyse it and forecast from it. I also build the software that puts the results in front of people. The heatmap above comes from [one of my pipelines](https://github.com/haiderimran019/islamabad-pm25-analysis).
+I'm a BS Data Science student at Air University. I collect messy data, clean it, analyse it and forecast from it. I also build the software that puts the results in front of people. The heatmap above comes from [one of my pipelines](https://github.com/haiderimran019/islamabad-pm25-analysis).
 
 **I'm looking for data science, data analyst and data engineering internships and junior roles**, remote or in Islamabad.
 
