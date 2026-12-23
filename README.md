@@ -33,7 +33,7 @@ A tested, reproducible dataset of 77,881 words. I wrote my predictions down befo
 `Python` `pandas` `statsmodels`
 
 ### [Inside GPT-2: how it picks the right name](https://github.com/haiderimran019/Gpt2-ioi-Mechinterp)
-A replication study that switches off parts of GPT-2 Small to see which ones it relies on. Patching a single attention head removed 37.9% of the effect. [Read the paper](https://github.com/haiderimran019/Gpt2-ioi-Mechinterp/blob/main/output/pdf/gpt2_ioi_research_paper.pdf).<br>
+A replication study that switches off parts of GPT-2 Small to see which ones it relies on. Patching a single attention head removed 37.9% of the effect. A second implementation gave the same scores to within 0.0005, and showed that attention heads and MLP layers often overlap. [Read the paper](https://github.com/haiderimran019/Gpt2-ioi-Mechinterp/blob/main/output/pdf/gpt2_ioi_research_paper.pdf).<br>
 `Python` `PyTorch` `TransformerLens`
 
 ## Engineering projects
