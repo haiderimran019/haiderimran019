@@ -63,7 +63,7 @@ SERIF, TEXT, MEDIUM, BOLD = Face("gelasio", 400), Face("figtree", 400), Face("fi
 
 class Canvas:
     def __init__(self, w, h, title):
-        self.w, self.h, self.title, self.body, self.defs, self.ids, self.css = w, h, title, [], [], {}, ""
+        self.w, self.h, self.title, self.body, self.defs, self.ids = w, h, title, [], [], {}
 
     def add(self, s):
         self.body.append(s)
@@ -101,21 +101,15 @@ class Canvas:
             self.text(x, y + i * lead, one, size, fill, face)
 
     def save(self, name):
-        style = f"<style>{self.css}</style>" if self.css else ""
         (ASSETS / name).write_text(
             f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" width="{self.w}" height="{self.h}" '
-            f'role="img" aria-label="{self.title}">{style}<defs>{"".join(self.defs)}</defs>{"".join(self.body)}</svg>\n')
+            f'role="img" aria-label="{self.title}"><defs>{"".join(self.defs)}</defs>{"".join(self.body)}</svg>\n')
 
 
 # ---------------------------------------------------------------- header
 TRACKS = [("49,856 air readings", "2,124 timestamps corrected", "Forecast error cut by 17%"),
           ("9,994 sales lines", "1 duplicate, 449 zip codes fixed", "Discounts over 20% lost $135K"),
           ("584,524 order rows", "408,782 clean orders", "Cash orders: 1.71× the returns")]
-# The points start scattered and settle. Nothing starts hidden, so a paused animation still looks right.
-MOTION = ("@media (prefers-reduced-motion:no-preference){"
-          ".p{animation:settle 1.4s cubic-bezier(.2,.7,.2,1) both}"
-          "@keyframes settle{from{transform:translateY(var(--j))}}}")
-
 
 def track(c, x0, x1, x2, y, seed):
     """Scattered points that settle onto a line: raw data on the left, an answer on the right."""
@@ -125,15 +119,13 @@ def track(c, x0, x1, x2, y, seed):
         t = i / n
         spread = 13 * (1 - t) ** 1.4
         x, off = x0 + (x1 - x0) * t + rnd.uniform(-2, 2) * (1 - t), rnd.uniform(-spread, spread)
-        c.add(f'<circle class="p" cx="{x:.1f}" cy="{y + off:.1f}" r="{1.9 - .3 * t:.1f}" fill="{SKY}" '
-              f'style="--j:{rnd.uniform(-14, 14) - off:.0f}px;animation-delay:{.4 + t * 1.2:.2f}s"/>')
+        c.add(f'<circle cx="{x:.1f}" cy="{y + off:.1f}" r="{1.9 - .3 * t:.1f}" fill="{SKY}"/>')
     c.add(f'<rect x="{x1}" y="{y - 1.5}" width="{x2 - x1}" height="3" rx="1.5" fill="{ORANGE}"/>')
     c.add(f'<circle cx="{x2}" cy="{y}" r="6" fill="{ORANGE}"/>')
 
 
 def header_wide():
     c = Canvas(1000, 424, "Haider Imran, junior data engineer and data scientist")
-    c.css = MOTION
     c.add(f'<rect width="1000" height="424" rx="14" fill="{NAVY}"/>')
     c.text(44, 92, "Haider Imran", 62, WHITE, SERIF)
     c.text(46, 130, "Junior data engineer and data scientist, Islamabad", 21, PALE, MEDIUM)
@@ -150,7 +142,6 @@ def header_wide():
 
 def header_narrow():
     c = Canvas(400, 452, "Haider Imran, junior data engineer and data scientist")
-    c.css = MOTION
     c.add(f'<rect width="400" height="452" rx="12" fill="{NAVY}"/>')
     c.text(24, 62, "Haider Imran", 42, WHITE, SERIF)
     c.text(25, 92, "Junior data engineer and data scientist", 17, PALE, MEDIUM, limit=350)
