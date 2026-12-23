@@ -111,11 +111,10 @@ class Canvas:
 TRACKS = [("49,856 air readings", "2,124 timestamps corrected", "Forecast error cut by 17%"),
           ("9,994 sales lines", "1 duplicate, 449 zip codes fixed", "Discounts over 20% lost $135K"),
           ("584,524 order rows", "408,782 clean orders", "Cash orders: 1.71× the returns")]
+# The points start scattered and settle. Nothing starts hidden, so a paused animation still looks right.
 MOTION = ("@media (prefers-reduced-motion:no-preference){"
-          ".p{animation:in 1.1s cubic-bezier(.2,.7,.2,1) both}"
-          "@keyframes in{from{transform:translate(-46px,var(--j));opacity:0}}"
-          ".l{animation:draw 1s ease-out 1.5s both;transform-box:fill-box;transform-origin:left}"
-          "@keyframes draw{from{transform:scaleX(0)}}}")
+          ".p{animation:settle 1.4s cubic-bezier(.2,.7,.2,1) both}"
+          "@keyframes settle{from{transform:translateY(var(--j))}}}")
 
 
 def track(c, x0, x1, x2, y, seed):
@@ -127,8 +126,8 @@ def track(c, x0, x1, x2, y, seed):
         spread = 13 * (1 - t) ** 1.4
         x, off = x0 + (x1 - x0) * t + rnd.uniform(-2, 2) * (1 - t), rnd.uniform(-spread, spread)
         c.add(f'<circle class="p" cx="{x:.1f}" cy="{y + off:.1f}" r="{1.9 - .3 * t:.1f}" fill="{SKY}" '
-              f'style="--j:{rnd.uniform(-26, 26):.0f}px;animation-delay:{t * .9:.2f}s"/>')
-    c.add(f'<rect class="l" x="{x1}" y="{y - 1.5}" width="{x2 - x1}" height="3" rx="1.5" fill="{ORANGE}"/>')
+              f'style="--j:{rnd.uniform(-14, 14) - off:.0f}px;animation-delay:{.4 + t * 1.2:.2f}s"/>')
+    c.add(f'<rect x="{x1}" y="{y - 1.5}" width="{x2 - x1}" height="3" rx="1.5" fill="{ORANGE}"/>')
     c.add(f'<circle cx="{x2}" cy="{y}" r="6" fill="{ORANGE}"/>')
 
 
