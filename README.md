@@ -3,7 +3,7 @@
   <img src="assets/header-light.svg" width="100%" alt="Haider Imran, Junior Data Scientist and Engineer. Heatmap of monthly average PM2.5 in Islamabad from 2019 to 2026, worst in winter.">
 </picture>
 
-I'm a BS Data Science student at Air University. I collect messy data, clean it, analyse it and forecast from it. I also build the software that puts the results in front of people. The heatmap above comes from [one of my pipelines](https://github.com/haiderimran019/islamabad-pm25-analysis).
+I'm a BS Data Science student at Air University. I build data pipelines that check their own work, then analyse and forecast from the results. I also build the software that puts the results in front of people. The heatmap above comes from [one of my pipelines](https://github.com/haiderimran019/islamabad-pm25-analysis).
 
 **I'm looking for data science, data analyst and data engineering internships and junior roles**, remote or in Islamabad.
 
@@ -16,17 +16,17 @@ I'm a BS Data Science student at Air University. I collect messy data, clean it,
   <img src="assets/results-light.svg" width="100%" alt="Cash on delivery orders are returned 25.8% of the time against 10.1% for prepaid. The selected sales forecast has 18.8% error against 23.6% for seasonal naive and 35.2% for a linear trend.">
 </picture>
 
-### [Why cash-on-delivery orders fail in Pakistan](https://github.com/haiderimran019/cod-failures-pakistan)
-I cleaned 584,524 rows into 408,782 orders with SQL and estimated what returns cost. The "cancelled" status turned out to mean different things for prepaid and COD orders, so I measured returns after dispatch instead. A customer whose first COD order came back returned the second 43.5% of the time, against 21.3% when the first was delivered.<br>
-`SQL` `SQLite` `Excel` `Python`
+### [Sales warehouse and forecasting dashboard](https://github.com/haiderimran019/Sales-Data-Dashboard)
+Monthly files are checked, loaded exactly once and modelled into a star schema with dbt. Bad rows are quarantined with reasons, and CI proves an incremental build matches a full rebuild. It caught a double-counted order line and 32 product ids shared by two products, in a file that looked clean. The [live dashboard](https://haiderimran019.github.io/Sales-Data-Dashboard/) forecasts from it and reports its own error. [Models and lineage](https://haiderimran019.github.io/Sales-Data-Dashboard/warehouse/).<br>
+`dbt` `DuckDB` `Dagster` `SQL` `Python` `TypeScript`
 
 ### [Islamabad air quality pipeline and forecast](https://github.com/haiderimran019/islamabad-pm25-analysis)
-A pipeline that downloads, cleans and merges 49,856 hourly readings from the OpenAQ API. 97% of days were above the WHO daily guideline. My next-day forecast beats "tomorrow will be like today" by only about 6%. The [report](https://github.com/haiderimran019/islamabad-pm25-analysis/blob/HEAD/reports/Islamabad_PM25_Report.pdf) covers what it misses.<br>
-`Python` `pandas` `scikit-learn` `Matplotlib`
+A pipeline that joins 49,856 hourly PM2.5 readings with airport weather and archived weather forecasts in a tested SQL warehouse. Each forecast sees only what was known the evening before. Error is 17% lower than assuming tomorrow will be like today (95% interval 12% to 23%), measured over 622 days. [Dashboard](https://haiderimran019.github.io/islamabad-pm25-analysis/).<br>
+`Python` `DuckDB` `SQL` `scikit-learn` `GitHub Actions`
 
-### [Sales dashboard that reports its own forecast error](https://github.com/haiderimran019/Sales-Data-Dashboard)
-I compared 75 forecast models and scored the winner on a year it had never seen. The revenue forecast is usable. The profit forecast isn't, and the [live dashboard](https://haiderimran019.github.io/Sales-Data-Dashboard/) says so in red.<br>
-`Python` `pandas` `TypeScript` `React`
+### [Why cash-on-delivery orders fail in Pakistan](https://github.com/haiderimran019/cod-failures-pakistan)
+I cleaned 584,524 rows into 408,782 orders with SQL. Cash on delivery comes back 2.55 times as often as prepaid, but only 1.71 times once category, price and season are held equal. A checkout-time risk model reaches an AUC of 0.64: good enough to choose who gets a phone call, not to refuse an order. [Dashboard](https://haiderimran019.github.io/cod-failures-pakistan/).<br>
+`SQL` `SQLite` `Python` `scikit-learn` `Excel`
 
 ### [Computational study of the Qur'an's language](https://github.com/haiderimran019/quran-computational-research)
 A tested, reproducible dataset of 77,881 words. I wrote my predictions down before running the final tests: three were confirmed and one was reversed.<br>
@@ -49,11 +49,11 @@ A replication study that switches off parts of GPT-2 Small to see which ones it 
 
 | | |
 | :--- | :--- |
-| **Data engineering** | API ingestion, ETL, cleaning, deduplication, validation, reproducible builds |
+| **Data engineering** | SQL, dbt, DuckDB, Dagster, star schemas, idempotent and incremental loads, data tests, API ingestion |
 | **Analysis** | Python, pandas, NumPy, SQL, Excel, hypothesis testing, time series |
 | **Machine learning** | scikit-learn, regression, forecasting, backtesting, PyTorch |
 | **Visualisation and apps** | Matplotlib, React dashboards, FastAPI |
-| **Also** | TypeScript, C++, Git, GitHub Actions |
+| **Also** | TypeScript, C++, Git, CI/CD with GitHub Actions |
 
 ## Experience
 
