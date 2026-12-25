@@ -1,0 +1,151 @@
+company,metric,fiscal_year,status
+Attock,revenue,2024,not_found
+Attock,revenue,2025,not_found
+Attock,revenue,2026,not_found
+Attock,profit_after_tax,2024,not_found
+Attock,profit_after_tax,2025,not_found
+Attock,profit_after_tax,2026,not_found
+Attock,total_debt,2024,not_found
+Attock,total_debt,2025,not_found
+Attock,total_debt,2026,not_found
+Attock,total_assets,2024,not_found
+Attock,total_assets,2025,not_found
+Attock,total_assets,2026,not_found
+Attock,cash,2024,not_found
+Attock,cash,2025,not_found
+Attock,cash,2026,not_found
+Bestway,revenue,2024,validated
+Bestway,revenue,2025,validated
+Bestway,revenue,2026,validated
+Bestway,profit_after_tax,2024,needs_review
+Bestway,profit_after_tax,2025,needs_review
+Bestway,profit_after_tax,2026,validated
+Bestway,total_debt,2024,needs_review
+Bestway,total_debt,2025,not_found
+Bestway,total_debt,2026,needs_review
+Bestway,total_assets,2024,not_found
+Bestway,total_assets,2025,validated
+Bestway,total_assets,2026,validated
+Bestway,cash,2024,validated
+Bestway,cash,2025,validated
+Bestway,cash,2026,validated
+Cherat,revenue,2024,validated
+Cherat,revenue,2025,validated
+Cherat,revenue,2026,validated
+Cherat,profit_after_tax,2024,validated
+Cherat,profit_after_tax,2025,validated
+Cherat,profit_after_tax,2026,validated
+Cherat,total_debt,2024,validated
+Cherat,total_debt,2025,not_found
+Cherat,total_debt,2026,validated
+Cherat,total_assets,2024,validated
+Cherat,total_assets,2025,not_found
+Cherat,total_assets,2026,validated
+Cherat,cash,2024,validated
+Cherat,cash,2025,not_found
+Cherat,cash,2026,validated
+D.G. Khan,revenue,2024,validated
+D.G. Khan,revenue,2025,validated
+D.G. Khan,revenue,2026,validated
+D.G. Khan,profit_after_tax,2024,validated
+D.G. Khan,profit_after_tax,2025,validated
+D.G. Khan,profit_after_tax,2026,validated
+D.G. Khan,total_debt,2024,needs_review
+D.G. Khan,total_debt,2025,needs_review
+D.G. Khan,total_debt,2026,needs_review
+D.G. Khan,total_assets,2024,needs_review
+D.G. Khan,total_assets,2025,needs_review
+D.G. Khan,total_assets,2026,needs_review
+D.G. Khan,cash,2024,validated
+D.G. Khan,cash,2025,validated
+D.G. Khan,cash,2026,validated
+Fauji,revenue,2024,validated
+Fauji,revenue,2025,validated
+Fauji,revenue,2026,validated
+Fauji,profit_after_tax,2024,validated
+Fauji,profit_after_tax,2025,validated
+Fauji,profit_after_tax,2026,validated
+Fauji,total_debt,2024,validated
+Fauji,total_debt,2025,needs_review
+Fauji,total_debt,2026,needs_review
+Fauji,total_assets,2024,validated
+Fauji,total_assets,2025,validated
+Fauji,total_assets,2026,validated
+Fauji,cash,2024,validated
+Fauji,cash,2025,validated
+Fauji,cash,2026,validated
+Kohat,revenue,2024,validated
+Kohat,revenue,2025,validated
+Kohat,revenue,2026,validated
+Kohat,profit_after_tax,2024,validated
+Kohat,profit_after_tax,2025,validated
+Kohat,profit_after_tax,2026,validated
+Kohat,total_debt,2024,needs_review
+Kohat,total_debt,2025,needs_review
+Kohat,total_debt,2026,needs_review
+Kohat,total_assets,2024,validated
+Kohat,total_assets,2025,validated
+Kohat,total_assets,2026,validated
+Kohat,cash,2024,validated
+Kohat,cash,2025,validated
+Kohat,cash,2026,validated
+Lucky,revenue,2024,not_found
+Lucky,revenue,2025,not_found
+Lucky,revenue,2026,not_found
+Lucky,profit_after_tax,2024,not_found
+Lucky,profit_after_tax,2025,not_found
+Lucky,profit_after_tax,2026,not_found
+Lucky,total_debt,2024,not_found
+Lucky,total_debt,2025,not_found
+Lucky,total_debt,2026,not_found
+Lucky,total_assets,2024,not_found
+Lucky,total_assets,2025,not_found
+Lucky,total_assets,2026,not_found
+Lucky,cash,2024,not_found
+Lucky,cash,2025,not_found
+Lucky,cash,2026,not_found
+Maple Leaf,revenue,2024,validated
+Maple Leaf,revenue,2025,validated
+Maple Leaf,revenue,2026,validated
+Maple Leaf,profit_after_tax,2024,validated
+Maple Leaf,profit_after_tax,2025,validated
+Maple Leaf,profit_after_tax,2026,validated
+Maple Leaf,total_debt,2024,needs_review
+Maple Leaf,total_debt,2025,needs_review
+Maple Leaf,total_debt,2026,needs_review
+Maple Leaf,total_assets,2024,needs_review
+Maple Leaf,total_assets,2025,needs_review
+Maple Leaf,total_assets,2026,needs_review
+Maple Leaf,cash,2024,validated
+Maple Leaf,cash,2025,validated
+Maple Leaf,cash,2026,validated
+Pioneer,revenue,2024,validated
+Pioneer,revenue,2025,validated
+Pioneer,revenue,2026,validated
+Pioneer,profit_after_tax,2024,validated
+Pioneer,profit_after_tax,2025,validated
+Pioneer,profit_after_tax,2026,validated
+Pioneer,total_debt,2024,needs_review
+Pioneer,total_debt,2025,needs_review
+Pioneer,total_debt,2026,needs_review
+Pioneer,total_assets,2024,validated
+Pioneer,total_assets,2025,validated
+Pioneer,total_assets,2026,validated
+Pioneer,cash,2024,validated
+Pioneer,cash,2025,validated
+Pioneer,cash,2026,validated
+Power,revenue,2024,validated
+Power,revenue,2025,validated
+Power,revenue,2026,validated
+Power,profit_after_tax,2024,not_found
+Power,profit_after_tax,2025,validated
+Power,profit_after_tax,2026,validated
+Power,total_debt,2024,validated
+Power,total_debt,2025,validated
+Power,total_debt,2026,validated
+Power,total_assets,2024,validated
+Power,total_assets,2025,validated
+Power,total_assets,2026,validated
+Power,cash,2024,validated
+Power,cash,2025,validated
+Power,cash,2026,validated

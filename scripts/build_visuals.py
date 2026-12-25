@@ -5,7 +5,9 @@ Text is drawn as outlines so it looks the same everywhere, in the fonts of my po
 Run:     pip install fonttools brotli && python scripts/build_visuals.py
 Figures: islamabad-pm25-analysis, cod-failures-pakistan (dashboard/data/q6_*.csv),
          Sales-Data-Dashboard (warehouse/results/discount_bands.csv),
-         Gpt2-ioi-Mechinterp (results/rerun/heads.csv, prompt set D0)
+         Gpt2-ioi-Mechinterp (results/rerun/heads.csv, prompt set D0),
+         ask-pakistan-companies (apps/web/src/data/snapshot.json, 24 December 2026),
+         citylab-lab-explainer (data/lab_reports, made-up sample patients)
 """
 import csv
 import random
@@ -108,8 +110,8 @@ class Canvas:
 
 # ---------------------------------------------------------------- header
 TRACKS = [("49,856 air readings", "2,124 timestamps corrected", "Forecast error cut by 17%"),
-          ("9,994 sales lines", "1 duplicate, 449 zip codes fixed", "Discounts over 20% lost $135K"),
-          ("584,524 order rows", "408,782 clean orders", "Cash orders: 1.71× the returns")]
+          ("9,994 sales lines", "1 duplicate, 449 zip errors fixed", "Discounts over 20% lost $135K"),
+          ("584,524 order rows", "408,782 clean orders", "Cash orders: 2.55× the returns")]
 
 def track(c, x0, x1, x2, y, seed):
     """Scattered points that settle onto a line: raw data on the left, an answer on the right."""
@@ -125,10 +127,10 @@ def track(c, x0, x1, x2, y, seed):
 
 
 def header_wide():
-    c = Canvas(1000, 424, "Haider Imran, junior data engineer and data scientist")
+    c = Canvas(1000, 424, "Haider Imran, junior data engineer and data analyst")
     c.add(f'<rect width="1000" height="424" rx="14" fill="{NAVY}"/>')
     c.text(44, 92, "Haider Imran", 62, WHITE, SERIF)
-    c.text(46, 130, "Junior data engineer and data scientist, Islamabad", 21, PALE, MEDIUM)
+    c.text(46, 130, "Junior data engineer and data analyst, Islamabad", 21, PALE, MEDIUM)
     for x, s in ((46, "What came in"), (372, "What I fixed"), (690, "What it showed")):
         c.text(x, 186, s, 16, SKY, MEDIUM)
     for i, (a, b, d) in enumerate(TRACKS):
@@ -141,10 +143,10 @@ def header_wide():
 
 
 def header_narrow():
-    c = Canvas(400, 452, "Haider Imran, junior data engineer and data scientist")
+    c = Canvas(400, 452, "Haider Imran, junior data engineer and data analyst")
     c.add(f'<rect width="400" height="452" rx="12" fill="{NAVY}"/>')
     c.text(24, 62, "Haider Imran", 42, WHITE, SERIF)
-    c.text(25, 92, "Junior data engineer and data scientist", 17, PALE, MEDIUM, limit=350)
+    c.text(25, 92, "Junior data engineer and data analyst", 17, PALE, MEDIUM, limit=350)
     for i, (a, b, d) in enumerate(TRACKS):
         y = 138 + i * 106
         track(c, 25, 230, 372, y, i + 3)
@@ -193,7 +195,7 @@ def sales(t):
 
 
 def air(t):
-    c = card(t, "Islamabad air quality forecast", "Next-day forecasts with 17% less error than assuming tomorrow will be like today.",
+    c = card(t, "Islamabad air quality forecast", "In a backtest, next-day forecasts had 17% less error than assuming tomorrow will be like today.",
              "Python, SQL, DuckDB, scikit-learn", "Heatmap of monthly PM2.5 in Islamabad, 2019 to 2026. Winters are worst.")
     rows = list(csv.DictReader((ASSETS / "data/islamabad_pm25_year_month.csv").open()))
     c.text(PAD, 121, "Monthly PM2.5. January 2024 was worst, at 175 µg/m³", 13, t["soft"], MEDIUM)
@@ -209,14 +211,14 @@ def air(t):
 
 
 def cod(t):
-    c = card(t, "Why cash-on-delivery orders fail", "They come back 2.55 times as often as prepaid orders. Among similar orders, it’s 1.71 times.",
-             "SQL, SQLite, Python, scikit-learn", "Return rates. All orders: COD 25.4%, prepaid 9.9%. Similar orders: COD 25.2%, prepaid 14.8%.")
+    c = card(t, "Cash-on-delivery returns", "Cash orders come back 2.55 times as often as prepaid ones. Among similar orders, it’s 1.71 times.",
+             "SQL, SQLite, Python, scikit-learn", "Return rates. All orders: COD 25.8%, prepaid 10.1%. Similar orders: COD 25.2%, prepaid 14.8%.")
     c.text(PAD, 121, "Orders returned", 13, t["soft"], MEDIUM)
     y = 140
-    for group, a, b in (("All orders", 25.4, 9.9), ("Similar orders", 25.2, 14.8)):
+    for group, a, b in (("All orders", 25.8, 10.1), ("Similar orders", 25.2, 14.8)):
         c.text(PAD, y + 11, group, 14, t["ink"], BOLD)
         for k, (name, v, fill) in enumerate((("Cash on delivery", a, t["orange"]), ("Prepaid", b, t["blue"]))):
-            yy, w = y + 20 + k * 24, v / 25.4 * 190
+            yy, w = y + 20 + k * 24, v / 25.8 * 190
             c.text(PAD, yy + 14, name, 14, t["soft"])
             c.add(f'<path d="M140 {yy}h{w - 4:.1f}a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4h-{w - 4:.1f}z" fill="{fill}"/>')
             c.text(148 + w, yy + 14, f"{v}%", 14, t["ink"], BOLD)
@@ -225,7 +227,7 @@ def cod(t):
 
 
 def gpt2(t):
-    c = card(t, "Inside GPT-2: how it picks a name", "I repeated my study with a second implementation. The scores matched to within 0.0005.",
+    c = card(t, "Inside GPT-2: how it picks a name", "The strongest parts mostly held up on new sentence types. The full ranking did not.",
              "Python, PyTorch, Hugging Face", "Effect of each of GPT-2 Small's 144 attention heads. The strongest is layer 8, head 6, at 37.9%.")
     s = {(int(r["layer"]), int(r["head"])): float(r["patch"]) for r in csv.DictReader((ASSETS / "data/gpt2_head_scores.csv").open())}
     c.text(PAD, 121, "What each of the 144 attention heads contributes", 13, t["soft"], MEDIUM)
@@ -245,9 +247,53 @@ def gpt2(t):
     return c
 
 
+def companies(t):
+    c = card(t, "Ask Pakistan’s Companies", "90 figures read from 24 annual reports. Each one links to the page it was printed on.",
+             "Python, pdfplumber, Next.js", "Which figures passed every check, for 10 cement companies, 5 measures and 3 years: 90 of 150.")
+    rows = list(csv.DictReader((ASSETS / "data/company_figures.csv").open()))
+    passed = sum(r["status"] == "validated" for r in rows)
+    c.text(PAD, 121, f"{passed} of {len(rows)} passed the checks. The rest stay empty", 13, t["soft"], MEDIUM)
+    x0, y0, cw, ch = 100, 146, 18, 14.4
+    metrics = [("revenue", "Revenue"), ("profit_after_tax", "Profit"), ("total_debt", "Debt"), ("total_assets", "Assets"), ("cash", "Cash")]
+    names = list(dict.fromkeys(r["company"] for r in rows))
+    status = {(r["company"], r["metric"], r["fiscal_year"]): r["status"] for r in rows}
+    for j, (code, name) in enumerate(metrics):
+        x = x0 + j * (3 * cw + 5)
+        c.text(x + 1.5 * cw - 1, 141, name, 12, t["soft"], anchor="middle")
+        for i, company in enumerate(names):
+            for k, year in enumerate(("2024", "2025", "2026")):
+                fill = t["blue"] if status[company, code, year] == "validated" else t["empty"]
+                c.add(f'<rect x="{x + k * cw}" y="{y0 + i * ch:.1f}" width="{cw - 2}" height="{ch - 2.4:.1f}" rx="2.5" fill="{fill}"/>')
+    for i, company in enumerate(names):
+        c.text(PAD, y0 + i * ch + 10.5, company, 12, t["soft"])
+    return c
+
+
+def citylab(t):
+    c = card(t, "CityLab lab report explainer", "Python rules set every status and AI only explains it. 3rd of 30 at Tech Fusion ’26, built solo.",
+             "Python, FastAPI, React, Gemini", "Four sample results: hemoglobin 13.5 normal, blood sugar 108 high, ALT 85 high, hemoglobin 6.5 urgent.")
+    c.text(PAD, 121, "Sample results against the lab’s normal range", 13, t["soft"], MEDIUM)
+    lo, hi = 198, 264  # every normal range is drawn at the same width
+    for i, (name, value, a, b, shown, word) in enumerate((
+            ("Hemoglobin", 13.5, 12.1, 15.1, "13.5 g/dL", "Normal"), ("Blood sugar", 108, 70, 99, "6.0 mmol/L = 108 mg/dL", "High"),
+            ("ALT (liver)", 85, 7, 55, "85 U/L", "High"), ("Hemoglobin", 6.5, 12.1, 15.1, "6.5 g/dL", "Urgent"))):
+        y = 139 + i * 39
+        x = lo + (value - a) / (b - a) * (hi - lo)
+        x, off = max(x, 184), x < 184
+        c.text(PAD, y + 11, name, 14, t["ink"], BOLD)
+        c.text(PAD, y + 27, shown, 12, t["soft"], limit=155)
+        c.add(f'<rect x="182" y="{y + 9}" width="130" height="4" rx="2" fill="{t["grid"]}"/>')
+        c.add(f'<rect x="{lo}" y="{y + 6}" width="{hi - lo}" height="10" rx="5" fill="{t["blue"]}" opacity=".35"/>')
+        c.add(f'<circle cx="{x:.1f}" cy="{y + 11}" r="6.5" fill="{t["blue"] if word == "Normal" else t["orange"]}" stroke="{t["bg"]}" stroke-width="2"/>')
+        if off:  # further out than the scale
+            c.add(f'<path d="M172 {y + 6.5}l-5 4.5l5 4.5" fill="none" stroke="{t["orange"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>')
+        c.text(W - PAD, y + 16, word, 14, t["ink"], BOLD, anchor="end")
+    return c
+
+
 if __name__ == "__main__":
     header_wide()
     header_narrow()
     for mode, theme in THEMES.items():
-        for make in (sales, air, cod, gpt2):
+        for make in (sales, companies, air, cod, citylab, gpt2):
             make(theme).save(f"card-{make.__name__}-{mode}.svg")
