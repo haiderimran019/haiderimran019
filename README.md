@@ -22,7 +22,7 @@ I build data pipelines that check their own work, then analyse and forecast from
 
 ## Software projects
 
-- **[CityLab lab report explainer](https://github.com/haiderimran019/citylab-lab-explainer)**: Python rules classify every lab result, and AI only writes the explanation. 256 automated tests. Built solo, 3rd of 30 at Tech Fusion '26. [Live app](https://citylab-lab-explainer.vercel.app/)
+- **[CityLab lab report explainer](https://github.com/haiderimran019/citylab-lab-explainer)**: Python rules classify every lab result, and AI only writes the explanation. 378 automated tests. Built solo, 3rd of 30 at Tech Fusion '26. [Live app](https://citylab-lab-explainer.vercel.app/)
 - **[Documenso MCP server](https://github.com/haiderimran019/documenso-mcp)**: lets AI assistants prepare, send and download e-signature documents. Unofficial, [published on npm](https://www.npmjs.com/package/@haiderimran019/documenso-mcp).
 - **[Hisaab](https://github.com/haiderimran019/Hisaab)**: private bookkeeping for Pakistani freelancers, with encrypted records. [Live app](https://haiderimran019.github.io/Hisaab/)
 - **[ER Command](https://github.com/hafeee44-lab/aicon26-er-dashboard)**: emergency-room dashboard, a team project at AICON '26. I worked on the frontend. [Demo](https://aicon26-er-dashboard-taupe.vercel.app/)
